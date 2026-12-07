@@ -9,10 +9,21 @@
 </head>
 
 <body>
-<a-scene>
-  <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#ffff"></a-box>
-  <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#62003A"></a-plane>
-</a-scene>
+  <a-scene background="color: #008F7D" fog="type: exponantial; density:0.15; color: #008F7D; near: 2; far: 20">
+
+    <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#00D9B9"></a-box>
+
+    <a-box width="1" height="1" depth="1" position="0 0.5 -10" color="#00D9B9"></a-box>
+
+    <a-box width="1" height="1" depth="1" position="0 0.5 -7" color="#00D9B9"></a-box>
+
+    <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#008F7D"></a-plane>
+
+    <a-light type="ambient" color="#007868" intensity="1.2"></a-light>
+
+    <a-light type="directional" color="#007868" intensity="0.7" position="-3 5 -2"></a-light>
+
+  </a-scene>
 </body>
 
 </html>
