@@ -1,177 +1,20 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>C. Burton</title>
-    <script type="module" src="src/main.js"></script>
-    <style>
-      :root {
-        --clr-txt: #191919;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: sans-serif;
-        font-size: 1.25rem;
-      }
+<html lang="fr">
 
-      body {
-        min-height: 100vh;
-        padding: 2rem;
-        color: var(--clr-txt);
-        background:
-          linear-gradient(#eceff4, #eceff4 6px, transparent 6px, transparent),
-          fixed linear-gradient(transparent, #fff 70%),
-          fixed
-            repeating-linear-gradient(
-              #efefef,
-              #efefef 1px,
-              transparent 1px,
-              transparent 40px
-            ),
-          fixed
-            repeating-linear-gradient(
-              to right,
-              #efefef,
-              #efefef 1px,
-              transparent 1px,
-              transparent 40px
-            )
-            #fff;
-      }
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TD A-Frame</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
 
-      a {
-        text-decoration: none;
-        color: currentColor;
-      }
+<body>
+<a-scene>
+  <!-- Cube de 1 m de côté posé sur le sol (y = 0.5, la moitié de sa hauteur) et éloigné de 4 mètres de la caméra -->
+  <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#ffff"></a-box>
+  <!-- Sol : 60 m × 60 m, tourné de -90° autour de x pour que sa face visible regarde vers le haut -->
+  <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#62003A"></a-plane>
+</a-scene>
+</body>
 
-      h1 {
-        margin-bottom: 3rem;
-        text-align: center;
-      }
-
-      ul {
-        list-style: none;
-      }
-      nav {
-        max-width: 90vw;
-        margin: 1rem auto;
-      }
-
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-
-        gap: 1rem;
-      }
-
-      .cards li {
-        counter-increment: card;
-        position: relative;
-      }
-
-      .card {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        aspect-ratio: 3/2;
-        padding: 1rem;
-
-        background: #fefefe;
-
-        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
-        border-radius: 0.5rem;
-        text-align: center;
-      }
-
-      .card li::after {
-        content: counter(card);
-        position: absolute;
-
-        bottom: 0;
-        right: 0;
-        color: #e4e4e4c3;
-        font-size: 5rem;
-        font-weight: bold;
-        padding: 0.25rem 0.5rem;
-        border-radius: 0.25rem;
-      }
-
-      .card:hover {
-        transform: scale(1.05);
-        transition: transform 0.3s;
-      }
-    </style>
-  </head>
-  <body>
-    <div>
-      <h1>A-Frame VR World Carl BURTON like</h1>
-      <div class="container">
-        <nav class="nav">
-          <ul class="cards">
-            <li>
-              <a class="card" href="#">BER-KERSUZAN Sarah</a>
-            </li>
-            <li>
-              <a class="card" href="#">DEBIAIS Lylou</a>
-            </li>
-            <li>
-              <a class="card" href="#">DELAGE Cloé</a>
-            </li>
-            <li>
-              <a class="card" href="#">DELVAQUE Corentin</a>
-            </li>
-            <li>
-              <a class="card" href="#">DESMOULINS Arthur</a>
-            </li>
-            <li>
-              <a class="card" href="#">GUICHON Alexandre</a>
-            </li>
-            <li>
-              <a class="card" href="#">JOSSE Mandy</a>
-            </li>
-            <li>
-              <a class="card" href="#">LARDIER Cyprien</a>
-            </li>
-            <li>
-              <a class="card" href="#">LAVILLE--DEVAURE Gabriel</a>
-            </li>
-            <li>
-              <a class="card" href="#">MANDE Arthur</a>
-            </li>
-            <li>
-              <a class="card" href="#">ONILLON Adrien</a>
-            </li>
-            <li>
-              <a class="card" href="#">PINARDEL Nina</a>
-            </li>
-            <li>
-              <a class="card" href="#">POINET Valentin</a>
-            </li>
-            <li>
-              <a class="card" href="#">PRADEAU Clélie</a>
-            </li>
-            <li>
-              <a class="card" href="#">REGAUDIE Emmanuel</a>
-            </li>
-            <li>
-              <a class="card" href="#">THIERRY Apolline</a>
-            </li>
-            <li>
-              <a class="card" href="#">TRELAT Owen</a>
-            </li>
-            <li>
-              <a class="card" href="#">VIALATOU Hugo</a>
-            </li>
-            <li>
-              <a class="card" href="#">VILLOUTREIX Nino</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </div>
-  </body>
 </html>
