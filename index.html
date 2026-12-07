@@ -9,20 +9,67 @@
 </head>
 
 <body>
-  <a-scene background="color: #008F7D" fog="type: exponantial; density:0.15; color: #008F7D; near: 2; far: 20">
-
-    <a-box width="1" height="1" depth="1" position="0 0.5 -4" color="#00D9B9"></a-box>
-
-    <a-box width="1" height="1" depth="1" position="0 0.5 -10" color="#00D9B9"></a-box>
-
-    <a-box width="1" height="1" depth="1" position="0 0.5 -7" color="#00D9B9"></a-box>
-
+  <a-scene background="color: #008F7D" fog="type: exponential; density: 0.035; color: #008F7D">
+    
+    <!-- scene -->
+    <a-box width="10" height="2.55" depth="2" position="-0.05 0 -16" color="#00D9B9"></a-box>
+    
+    <!-- sol -->
     <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60" color="#008F7D"></a-plane>
 
+    <!-- plafon positition="x; z; y" -->
+    <a-plane position="0 50 -15" rotation="-90 0 0" width="60" height="60" color="#008F7D"></a-plane>
+
+
+    <!-- mur -->
+    <a-box position="-8 0 -10" rotation="0 90 0" width="20" height="20" color="#008F7D"></a-box>
+    <a-box position="8 0 -10" rotation="0 90 0" width="20" height="20" color="#008F7D"></a-box>
+    <a-box position="0 0 -20" rotation="0 0 0" width="20" height="20" color="#008F7D"></a-box>
+    <a-box position="0 0 20" rotation="0 0 0" width="20" height="20" color="#008F7D"></a-box> 
+
+    <!-- lumiere -->
     <a-light type="ambient" color="#007868" intensity="1.2"></a-light>
-
     <a-light type="directional" color="#007868" intensity="0.7" position="-3 5 -2"></a-light>
+    <a-light type="point" color="#D8FFF6" intensity="2.5" distance="5" decay="1" position="1.5 2 -5"></a-light>
 
+    <!-- chaise -->
+    <a-assets timeout="10000">
+      <a-asset-item id="chaise-glb" src="models/Chaise.glb"></a-asset-item>
+      <a-asset-item id="escalier-glb" src="models/escalier.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- camera -->
+    <a-entity camera="fov: 65" look-controls wasd-controls position="0 1.8 2" rotation="-4 0 0"></a-entity>
+
+    <a-entity position="-3.2 0 -7" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="-2.05 0 -7" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="-0.9 0 -7" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="0.9 0 -7" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="2.05 0 -7" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="3.2 0 -7" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+
+    <a-entity position="-3.2 0 -9" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="-2.05 0 -9" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="-0.9 0 -9" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="0.9 0 -9" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="2.05 0 -9" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="3.2 0 -9" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+
+    <a-entity position="-3.2 0 -11" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="-2.05 0 -11" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="-0.9 0 -11" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="0.9 0 -11" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="2.05 0 -11" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+    <a-entity position="3.2 0 -11" rotation="0 180 0" scale="0.55 0.55 0.55"><a-gltf-model src="#chaise-glb"></a-gltf-model></a-entity>
+  
+    <!-- escalier -->
+    <a-entity position="4.2 0 -15" rotation="0 180 0" scale="1.15 1 1.15">
+      <a-gltf-model src="#escalier-glb"></a-gltf-model>
+    </a-entity>
+
+  
+  
+  
   </a-scene>
 </body>
 
