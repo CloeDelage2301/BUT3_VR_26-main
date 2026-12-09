@@ -9,29 +9,43 @@
 </head>
 
 <body>
-  <a-scene background="color: #008F7D" fog="type: exponential; density: 0.045; color: #008F7D">
+  <a-scene background="color: #008F7D" fog="type: exponential; density: 0.10; color: #008F7D">
     
     <!-- scene -->
     <!-- <a-box width="10" height="2.55" depth="2" position="-0.05 0 -16" color="#00D9B9"></a-box> -->
     
     <!-- sol -->
-    <a-plane position="0 0 -14" rotation="-90 0 0" width="26" height="36" color="#008F7D"></a-plane>
+    <a-plane position="0 0 -8" rotation="-90 0 0" width="18" height="24" color="#008F7D"></a-plane>
 
     <!-- plafond -->
-    <a-plane position="0 6.5 -14" rotation="90 0 0" width="26" height="36" color="#008F7D"></a-plane>
+    <a-plane position="0 3.2 -8" rotation="90 0 0" width="18" height="24" color="#008F7D"></a-plane>
 
 
     <!-- mur -->
-    <a-box position="-13 3.25 -14" width="0.35" height="6.5" depth="36" color="#008F7D"></a-box>
-    <a-box position="13 3.25 -14" width="0.35" height="6.5" depth="36" color="#008F7D"></a-box>
-    <a-box position="0 3.25 -32" width="26" height="6.5" depth="0.35" color="#008F7D"></a-box>
+    <a-box position="-9 1.6 -8" width="0.35" height="3.2" depth="24" color="#008F7D"></a-box>
+    <a-box position="9 1.6 -8" width="0.35" height="3.2" depth="24" color="#008F7D"></a-box>
+    <a-box position="0 1.6 -20" width="18" height="3.2" depth="0.35" color="#008F7D"></a-box>
 
     <!-- lumiere -->
     <a-light type="ambient" color="#007868" intensity="1.2"></a-light>
     <a-light type="directional" color="#007868" intensity="0.7" position="-3 5 -2"></a-light>
     <a-light type="point" color="#D8FFF6" intensity="2.5" distance="5" decay="1" position="1.5 2 -5"></a-light>
 
+    <a-assets>
+      <a-asset-item id="broken-car" src="models/Broken-car.glb"></a-asset-item>
+    </a-assets>
+
     <a-entity parking-layout></a-entity>
+
+    <a-entity position="-5.4 0 -3.35" rotation="0 60 0" scale="0.7 0.7 0.7">
+      <a-gltf-model src="#broken-car"></a-gltf-model>
+    </a-entity>
+    <a-entity position="5.4 0 -8.75" rotation="0 -60 0" scale="0.7 0.7 0.7">
+      <a-gltf-model src="#broken-car"></a-gltf-model>
+    </a-entity>
+    <a-entity position="-5.4 0 -14.15" rotation="0 60 0" scale="0.7 0.7 0.7">
+      <a-gltf-model src="#broken-car"></a-gltf-model>
+    </a-entity>
 
     <!--
     <a-assets timeout="10000">
@@ -42,7 +56,7 @@
     </a-assets>
     -->
 
-    <a-entity camera="fov: 65" look-controls wasd-controls position="0 1.8 2" rotation="-4 0 0"></a-entity>
+    <a-entity camera="fov: 65" look-controls wasd-controls position="0 1.6 2" rotation="-4 0 0"></a-entity>
 
     <!--
     <a-entity position="0 0 -9" scale="0.55 0.55 0.55">

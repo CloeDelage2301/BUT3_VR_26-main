@@ -6,8 +6,8 @@ const THREE = AFRAME.THREE; // à utiliser dans vos composants
 
 AFRAME.registerComponent("parking-layout", {
   init() {
-    const parkingCenterZ = -14;
-    const parkingLength = 36;
+    const parkingCenterZ = -8;
+    const parkingLength = 24;
 
     const addBox = (position, width, height, depth, color, rotation) => {
       const box = document.createElement("a-box");
@@ -21,21 +21,21 @@ AFRAME.registerComponent("parking-layout", {
     };
 
     [-1, 1].forEach((side) => {
-      [-10, -4.75].forEach((x) => {
+      [-7.8, -3].forEach((x) => {
         addBox(`${side * x} 0.025 ${parkingCenterZ}`, 0.07, 0.025, parkingLength, "#D8FFF6");
       });
 
-      for (let index = 0; index < 9; index += 1) {
-        const z = -3.2 - index * 3.4;
-        const x = side * 7.35;
+      for (let index = 0; index < 7; index += 1) {
+        const z = -2 - index * 2.7;
+        const x = side * 5.4;
         const angle = side < 0 ? 60 : -60;
-        addBox(`${x} 0.025 ${z}`, 0.07, 0.025, 6, "#D8FFF6", `0 ${angle} 0`);
+        addBox(`${x} 0.025 ${z}`, 0.07, 0.025, 5.6, "#D8FFF6", `0 ${angle} 0`);
       }
 
-      [-7, -18, -29].forEach((z) => {
-        const x = side * 11.4;
-        addBox(`${x} 3.25 ${z}`, 0.8, 6.5, 0.8, "#008F7D");
-        addBox(`${x} 0.5 ${z}`, 1, 1, 1, "#00D9B9");
+      [-4, -12, -18].forEach((z) => {
+        const x = side * 8.4;
+        addBox(`${x} 1.6 ${z}`, 0.55, 3.2, 0.55, "#008F7D");
+        addBox(`${x} 0.25 ${z}`, 0.7, 0.5, 0.7, "#00D9B9");
       });
     });
   },
