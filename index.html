@@ -11,9 +11,6 @@
 <body>
   <a-scene background="color: #008F7D" fog="type: exponential; density: 0.10; color: #008F7D">
     
-    <!-- scene -->
-    <!-- <a-box width="10" height="2.55" depth="2" position="-0.05 0 -16" color="#00D9B9"></a-box> -->
-    
     <!-- sol -->
     <a-plane position="0 0 -8" rotation="-90 0 0" width="18" height="24" color="#008F7D"></a-plane>
 
@@ -31,47 +28,48 @@
     <a-light type="directional" color="#007868" intensity="0.7" position="-3 5 -2"></a-light>
     <a-light type="point" color="#D8FFF6" intensity="2.5" distance="5" decay="1" position="1.5 2 -5"></a-light>
 
+
+    <!-- voitures cassés -->
     <a-assets>
       <a-asset-item id="broken-car" src="models/Broken-car.glb"></a-asset-item>
     </a-assets>
+    <a-assets>
+      <a-asset-item id="broken-car2" src="models/Broken-car2.glb"></a-asset-item>
+    </a-assets>
+    <a-assets>
+      <a-asset-item id="broken-car3" src="models/Broken-car3.glb"></a-asset-item>
+    </a-assets>
 
     <a-entity parking-layout></a-entity>
-
+  
     <a-entity position="-5.4 0 -3.35" rotation="0 60 0" scale="0.7 0.7 0.7">
       <a-gltf-model src="#broken-car"></a-gltf-model>
     </a-entity>
-    <a-entity position="5.4 0 -8.75" rotation="0 -60 0" scale="0.7 0.7 0.7">
-      <a-gltf-model src="#broken-car"></a-gltf-model>
-    </a-entity>
-    <a-entity position="-5.4 0 -14.15" rotation="0 60 0" scale="0.7 0.7 0.7">
-      <a-gltf-model src="#broken-car"></a-gltf-model>
-    </a-entity>
+      <a-entity position="5.4 -0.30 -8.75" rotation="0 120 0" scale="0.45 0.45 0.45">
+        <a-gltf-model src="#broken-car2"></a-gltf-model>
+      </a-entity>
+      <a-entity position="5.4 0 -3.2" rotation="0 120 10" scale="0.45 0.45 0.45">
+        <a-gltf-model src="#broken-car3"></a-gltf-model>
+      </a-entity>
+      <a-entity position="-5.4 0 -14.15" rotation="0 -120 10" scale="0.45 0.45 0.45">
+        <a-gltf-model src="#broken-car3"></a-gltf-model>
+      </a-entity>
 
-    <!--
-    <a-assets timeout="10000">
-      <a-asset-item id="chaise-glb" src="models/Chaise.glb"></a-asset-item>
-      <a-asset-item id="escalier-glb" src="models/escalier.glb"></a-asset-item>
-      <a-asset-item id="lumiere-glb" src="models/lumiere.glb"></a-asset-item>
-      <a-asset-item id="grass-glb" src="models/Grass.glb"></a-asset-item>
-    </a-assets>
-    -->
+
+  <!-- voiture phare -->
+
+<a-assets>
+  <a-asset-item id="car" src="models/Car.glb"></a-asset-item>
+</a-assets>
+<a-entity position="3 0 -15" rotation="0 -40 0" scale="1 1 1" car-headlights="distance: 6">
+  <a-gltf-model src="#car"></a-gltf-model>
+</a-entity>
+
+  
 
     <a-entity camera="fov: 65" look-controls wasd-controls position="0 1.6 2" rotation="-4 0 0"></a-entity>
 
-    <!--
-    <a-entity position="0 0 -9" scale="0.55 0.55 0.55">
-      <a-gltf-model src="#chaise-glb"></a-gltf-model>
-    </a-entity>
-    <a-entity position="4.1 0 -15.3" rotation="0 180 0">
-      <a-gltf-model src="#escalier-glb"></a-gltf-model>
-    </a-entity>
-    <a-entity position="-3 0.95 -11" scale="0.8 0.8 0.8">
-      <a-gltf-model src="#lumiere-glb"></a-gltf-model>
-    </a-entity>
-    <a-entity position="3 0.14 -11" scale="0.35 0.35 0.35">
-      <a-gltf-model src="#grass-glb"></a-gltf-model>
-    </a-entity>
-    -->
+
   </a-scene>
 </body>
 
