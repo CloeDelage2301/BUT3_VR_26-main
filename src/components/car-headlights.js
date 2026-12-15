@@ -10,6 +10,7 @@ AFRAME.registerComponent("car-headlights", {
   schema: {
     distance: { type: "number", default: 7 }, // distance d'activation (m)
     margin: { type: "number", default: 1 }, // marge pour éviter le clignotement à la limite
+    once: { type: "boolean", default: true }, // true : une fois allumés, les phares restent allumés (reload pour rejouer)
   },
 
   init() {
@@ -31,6 +32,7 @@ AFRAME.registerComponent("car-headlights", {
   setEnabled(enabled) {
     if (this.isOn === enabled) return;
     this.isOn = enabled;
+    this.el.emit(enabled ? "headlights-on" : "headlights-off");
 
     this.lights.forEach(({ el, intensity }) => {
       el.setAttribute("light", "intensity", enabled ? intensity : 0);
@@ -41,6 +43,8 @@ AFRAME.registerComponent("car-headlights", {
   },
 
   tick() {
+    if (this.data.once && this.isOn) return; // expérience déjà déclenchée : plus rien à vérifier
+
     if (!this.camera) {
       this.camera = this.el.sceneEl.camera?.el || document.querySelector("[camera]");
       if (!this.camera) return;
@@ -52,7 +56,7 @@ AFRAME.registerComponent("car-headlights", {
 
     if (d < this.data.distance) {
       this.setEnabled(true);
-    } else if (d > this.data.distance + this.data.margin) {
+    } else if (!this.data.once && d > this.data.distance + this.data.margin) {
       this.setEnabled(false);
     }
   },

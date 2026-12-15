@@ -15,7 +15,6 @@ const THREE = AFRAME.THREE;
 const MODELS = [
   { src: "models/Grass1.glb", height: [0.18, 0.45], weight: 3 },
   { src: "models/Grass2.glb", height: [0.2, 0.5], weight: 2 },
-  { src: "models/Grass3.glb", height: [0.2, 0.42], weight: 3 },
 ];
 
 // Teintes "herbe sèche" : multipliées avec la texture en dégradé (garde le dégradé du modèle)
@@ -26,7 +25,7 @@ const DEAD_COLORS = ["#8a7a4a", "#6e5f3a", "#9c8a5a", "#5a5236", "#7a6a3e", "#a3
 // Zones sans herbe (voitures + poteaux) : [x, z, rayon]
 const AVOID = [
   [1.2, -9.6, 2.4], // voiture phares
-  [-3.6, -3.35, 1.9],
+  [-3.6, 0, 1.9],
   [3.6, -6.05, 1.4],
   [3.6, -3.2, 1.4],
   [-3.6, -8.75, 1.4],
