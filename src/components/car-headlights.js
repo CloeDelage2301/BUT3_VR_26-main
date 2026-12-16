@@ -1,63 +1,37 @@
-// src/components/car-headlights.js
-// Allume les phares d'une voiture quand la caméra s'approche à moins de `distance` mètres.
-// - Les lumières doivent avoir l'attribut  headlight-light  (leur intensité "allumée" = celle écrite dans le HTML)
-// - Les plans lumineux doivent avoir l'attribut  headlight-lens
+// Allume les phares une seule fois quand la caméra arrive à moins de `distance` m (reload pour rejouer),
+// éteint les néons, puis émet "headlights-on" pour lancer la mutation.
 import AFRAME from "aframe";
 
 const THREE = AFRAME.THREE;
 
 AFRAME.registerComponent("car-headlights", {
-  schema: {
-    distance: { type: "number", default: 7 }, // distance d'activation (m)
-    margin: { type: "number", default: 1 }, // marge pour éviter le clignotement à la limite
-    once: { type: "boolean", default: true }, // true : une fois allumés, les phares restent allumés (reload pour rejouer)
-  },
+  schema: { distance: { default: 7 } },
 
   init() {
-    this.isOn = null;
-    this.camera = null;
+    this.lights = [...this.el.querySelectorAll("[headlight-light]")];
+    this.lenses = [...this.el.querySelectorAll("[headlight-lens]")];
+    this.intensities = this.lights.map((l) => l.getAttribute("light").intensity);
+    this.lights.forEach((l) => l.setAttribute("light", "intensity", 0));
+    this.lenses.forEach((l) => l.setAttribute("visible", false));
     this.carPos = new THREE.Vector3();
     this.camPos = new THREE.Vector3();
-
-    // On mémorise l'intensité "allumée" de chaque lumière, définie dans le HTML
-    this.lights = Array.from(this.el.querySelectorAll("[headlight-light]")).map((el) => ({
-      el,
-      intensity: el.getAttribute("light").intensity,
-    }));
-    this.lenses = Array.from(this.el.querySelectorAll("[headlight-lens]"));
-
-    this.setEnabled(false);
-  },
-
-  setEnabled(enabled) {
-    if (this.isOn === enabled) return;
-    this.isOn = enabled;
-    this.el.emit(enabled ? "headlights-on" : "headlights-off");
-
-    this.lights.forEach(({ el, intensity }) => {
-      el.setAttribute("light", "intensity", enabled ? intensity : 0);
-    });
-    this.lenses.forEach((lens) => {
-      lens.setAttribute("visible", enabled);
-    });
   },
 
   tick() {
-    if (this.data.once && this.isOn) return; // expérience déjà déclenchée : plus rien à vérifier
-
-    if (!this.camera) {
-      this.camera = this.el.sceneEl.camera?.el || document.querySelector("[camera]");
-      if (!this.camera) return;
-    }
-
+    const camera = this.el.sceneEl.camera;
+    if (this.on || !camera) return;
     this.el.object3D.getWorldPosition(this.carPos);
-    this.camera.object3D.getWorldPosition(this.camPos);
-    const d = this.carPos.distanceTo(this.camPos);
+    if (camera.getWorldPosition(this.camPos).distanceTo(this.carPos) > this.data.distance) return;
 
-    if (d < this.data.distance) {
-      this.setEnabled(true);
-    } else if (!this.data.once && d > this.data.distance + this.data.margin) {
-      this.setEnabled(false);
-    }
+    this.on = true;
+    this.lights.forEach((l, i) => l.setAttribute("light", "intensity", this.intensities[i]));
+    this.lenses.forEach((l) => l.setAttribute("visible", true));
+    // les néons s'éteignent : lumière à 0, le tube reste visible mais foncé (tube éteint)
+    document.querySelectorAll(".neon-glow").forEach((el) => {
+      el.removeAttribute("mixin");
+      if (el.hasAttribute("light")) el.setAttribute("light", "intensity", 0);
+      else el.setAttribute("material", { color: "#1D8676", opacity: 1 });
+    });
+    this.el.emit("headlights-on");
   },
 });
