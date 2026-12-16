@@ -3,3 +3,37 @@ body {
   margin: 0;
   height: 100%;
 }
+
+/* écran d'entrée */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: #0A2D27;
+  color: #30DFC4;
+  font: 13px/1 monospace;
+  letter-spacing: 0.08em;
+  transition: opacity 1.2s;
+}
+#intro button {
+  padding: 14px 26px;
+  background: none;
+  border: 1px solid #30DFC4;
+  color: #30DFC4;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+#intro button:hover {
+  background: #30DFC4;
+  color: #0A2D27;
+}
+#intro.hidden {
+  opacity: 0;
+  pointer-events: none;
+}

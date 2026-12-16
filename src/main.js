@@ -21,3 +21,9 @@ AFRAME.registerComponent("sound-start", {
 
 const unlockAudio = () => AFRAME.THREE.AudioContext.getContext().resume();
 ["pointerdown", "keydown", "touchstart"].forEach((e) => window.addEventListener(e, unlockAudio, { once: true }));
+
+// Écran d'entrée : débloque le son et disparaît en fondu
+document.getElementById("enter").addEventListener("click", () => {
+  unlockAudio();
+  document.getElementById("intro").classList.add("hidden");
+});
