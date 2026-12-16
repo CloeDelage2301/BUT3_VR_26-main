@@ -1,5 +1,4 @@
-// Allume les phares une seule fois quand la caméra arrive à moins de `distance` m (reload pour rejouer),
-// éteint les néons, puis émet "headlights-on" pour lancer la mutation.
+// Allumage des phare a une certaine distance
 import AFRAME from "aframe";
 
 const THREE = AFRAME.THREE;
@@ -26,7 +25,6 @@ AFRAME.registerComponent("car-headlights", {
     this.on = true;
     this.lights.forEach((l, i) => l.setAttribute("light", "intensity", this.intensities[i]));
     this.lenses.forEach((l) => l.setAttribute("visible", true));
-    // les néons s'éteignent : lumière à 0, le tube reste visible mais foncé (tube éteint)
     document.querySelectorAll(".neon-glow").forEach((el) => {
       el.removeAttribute("mixin");
       if (el.hasAttribute("light")) el.setAttribute("light", "intensity", 0);

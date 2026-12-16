@@ -1,11 +1,9 @@
-// Mutation : au signal "headlights-on" de la voiture, des plantes poussent sur la zone des murs (.lit-surface)
-// éclairée par les spots. Chaque modèle est chargé une seule fois puis cloné (léger en VR).
+//Mutation des plantes
 import AFRAME from "aframe";
 
 const THREE = AFRAME.THREE;
 const UP = new THREE.Vector3(0, 1, 0);
 
-// flat : à plat contre le mur | split : une plante par mesh | weight : fréquence | sizeMul : taille
 const MODELS = [
   { src: "models/Flower9.glb", flat: true, weight: 8, sizeMul: 1.5 },
   { src: "models/Flower10.glb", flat: true, weight: 8, sizeMul: 1.8 },
@@ -32,7 +30,10 @@ AFRAME.registerComponent("mutation-growth", {
   init() {
     this.plants = [];
     this.elapsed = null;
-    this.data.car.addEventListener("headlights-on", () => (this.elapsed = 0));
+    this.data.car.addEventListener("headlights-on", () => {
+      this.elapsed = 0;
+      this.el.emit("mutation-start");
+    });
 
     const loader = new THREE.GLTFLoader();
     const load = (def) =>
@@ -46,7 +47,6 @@ AFRAME.registerComponent("mutation-growth", {
     });
   },
 
-  // Modèles : recentrés, plus grande dimension ramenée à 1 m
   prepare(scene, def) {
     scene.updateMatrixWorld(true);
     const parts = [];
@@ -71,7 +71,6 @@ AFRAME.registerComponent("mutation-growth", {
     });
   },
 
-  // Placement : rayons tirés dans le cône de chaque spot, une plante là où un rayon touche un mur
   place() {
     const { car, count, coneFactor, spreadTime } = this.data;
     this.el.sceneEl.object3D.updateMatrixWorld(true);
@@ -95,7 +94,6 @@ AFRAME.registerComponent("mutation-growth", {
 
       const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
       if (normal.dot(dir) > 0) normal.negate();
-      // pas de débordement à gauche de la lumière (vu face au mur)
       const leftOverflow = a > L.angle && dir.clone().sub(L.dir).dot(new THREE.Vector3().crossVectors(normal, UP)) > 0;
       if (Math.abs(normal.y) > 0.5 || leftOverflow || points.some((p) => p.distanceTo(hit.point) < 0.1)) continue;
 
@@ -126,12 +124,12 @@ AFRAME.registerComponent("mutation-growth", {
     this.plants.push({ grow, delay, size: (size.x + Math.pow(Math.random(), 2.2) * (size.y - size.x)) * model.sizeMul });
   },
 
-  // Pousse : chaque plante grandit après son délai (du centre du faisceau vers les bords), puis ne bouge plus
   tick(_, dt) {
     if (this.elapsed === null || !this.plants.length || this.done) return;
     const { growTime, spreadTime } = this.data;
     this.elapsed += dt / 1000;
     this.done = this.elapsed > spreadTime + 0.3 + growTime;
+    if (this.done) this.el.emit("mutation-end");
     this.plants.forEach((p) => {
       const k = THREE.MathUtils.clamp((this.elapsed - p.delay) / growTime, 0, 1);
       p.grow.visible = k > 0;

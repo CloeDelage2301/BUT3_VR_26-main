@@ -44,8 +44,15 @@
     <a-box position="3.6 0.025 -10.1" width="0.07" height="0.025" depth="5.6" rotation="0 -60 0"
       color="#26B29D"></a-box>
 
-    <!-- néons (Neon.glb) encastrés dans le plafond, tube lumineux = a-plane dessous : clignotement "film d'horreur" en boucle (allumé -> rafale -> coupure -> rallumage),
-         deux rythmes (a / b). Éteints par car-headlights (.neon-glow) quand les phares s'allument -->
+    <!-- sons -->
+    <a-assets timeout="10000">
+      <audio id="son-neon" src="models/freesound_community-neonlight_highpitch-7058.mp3" preload="auto"></audio>
+      <audio id="son-ambiance" src="models/tommasomotteran-ghost-harbor-lighthouse-ambience-creepy-horror-atmosphere-532796.mp3" preload="auto"></audio>
+      <audio id="son-plantes" src="models/freesound_community-moving-plant-75923.mp3" preload="auto"></audio>
+    </a-assets>
+
+    <!-- Neons -->
+
     <a-assets>
       <a-mixin id="tube-a"
         animation__on="property: material.opacity; from: 1; to: 0.85; dur: 2600; easing: linear; startEvents: loaded, animationcomplete__back"
@@ -69,26 +76,32 @@
         animation__back="property: light.intensity; from: 0; to: 3; dur: 120; easing: easeOutExpo; startEvents: animationcomplete__off"></a-mixin>
       <a-asset-item id="neon" src="models/Neon.glb"></a-asset-item>
     </a-assets>
+
+    
     <a-entity id="neons">
-      <a-entity position="-6.77 3.19 0.5" rotation="0 90 0">
+      <a-entity position="-6.77 3.19 0.5" rotation="0 90 0"
+        sound="src: #son-neon; autoplay: true; loop: true; volume: 10; refDistance: 3; rolloffFactor: 1">
         <a-entity gltf-model="#neon" position="0 0.06 0"></a-entity>
         <a-plane class="neon-glow" mixin="tube-a" position="0 -0.095 0" rotation="90 0 0" width="1.45" height="0.08"
           material="shader: flat; color: #30DFC4; fog: false; side: double; transparent: true"></a-plane>
         <a-light class="neon-glow" mixin="light-a" type="point" position="0 -0.3 0" color="#30DFC4" intensity="3" distance="6" decay="2"></a-light>
       </a-entity>
-      <a-entity position="-6.77 3.19 -9.5" rotation="0 90 0">
+      <a-entity position="-6.77 3.19 -9.5" rotation="0 90 0"
+        sound="src: #son-neon; autoplay: true; loop: true; volume: 10; refDistance: 3; rolloffFactor: 1">
         <a-entity gltf-model="#neon" position="0 0.06 0"></a-entity>
         <a-plane class="neon-glow" mixin="tube-b" position="0 -0.095 0" rotation="90 0 0" width="1.45" height="0.08"
           material="shader: flat; color: #30DFC4; fog: false; side: double; transparent: true"></a-plane>
         <a-light class="neon-glow" mixin="light-b" type="point" position="0 -0.3 0" color="#30DFC4" intensity="3" distance="6" decay="2"></a-light>
       </a-entity>
-      <a-entity position="6.77 3.19 0.5" rotation="0 90 0">
+      <a-entity position="6.77 3.19 0.5" rotation="0 90 0"
+        sound="src: #son-neon; autoplay: true; loop: true; volume: 10; refDistance: 3; rolloffFactor: 1">
         <a-entity gltf-model="#neon" position="0 0.06 0"></a-entity>
         <a-plane class="neon-glow" mixin="tube-b" position="0 -0.095 0" rotation="90 0 0" width="1.45" height="0.08"
           material="shader: flat; color: #30DFC4; fog: false; side: double; transparent: true"></a-plane>
         <a-light class="neon-glow" mixin="light-b" type="point" position="0 -0.3 0" color="#30DFC4" intensity="3" distance="6" decay="2"></a-light>
       </a-entity>
-      <a-entity position="6.77 3.19 -9.5" rotation="0 90 0">
+      <a-entity position="6.77 3.19 -9.5" rotation="0 90 0"
+        sound="src: #son-neon; autoplay: true; loop: true; volume: 10; refDistance: 3; rolloffFactor: 1">
         <a-entity gltf-model="#neon" position="0 0.06 0"></a-entity>
         <a-plane class="neon-glow" mixin="tube-a" position="0 -0.095 0" rotation="90 0 0" width="1.45" height="0.08"
           material="shader: flat; color: #30DFC4; fog: false; side: double; transparent: true"></a-plane>
@@ -118,11 +131,7 @@
     <a-assets>
       <a-asset-item id="broken-car2" src="models/Broken-car2.glb"></a-asset-item>
     </a-assets>
-    <!-- <a-assets>
-      <a-asset-item id="broken-car3" src="models/Broken-car3.glb"></a-asset-item>
-    </a-assets> -->
 
-    <!-- voiture cassés -->
     <a-entity id="broken-cars">
       <a-entity position="-3.6 0 0" rotation="0 70 0" scale="0.7 0.7 0.7">
         <a-gltf-model src="#broken-car"></a-gltf-model>
@@ -148,27 +157,23 @@
     <a-entity id="headlight-car" position="1.2 0 -9.6" rotation="0 -60 0" scale="1 1 1" car-headlights="distance: 7">
       <a-gltf-model src="#car"></a-gltf-model>
 
-      <!-- optiques lumineuses : plans collés sur les 2 phares avant (allumés par car-headlights) -->
+      <!-- Plans collés sur les 2 phares avant ) -->
       <a-plane headlight-lens position="-0.565 0.676 1.975" width="0.2" height="0.13"
         material="shader: flat; color: #fffbe0; fog: false; side: double"></a-plane>
       <a-plane headlight-lens position="0.565 0.676 1.975" width="0.2" height="0.13"
         material="shader: flat; color: #fffbe0; fog: false; side: double"></a-plane>
 
-      <!-- faisceaux : 2 spots qui sortent des phares vers l'avant (+Z), un peu inclinés vers le sol -->
+      <!-- 2 spots qui sortent des phares vers l'avant  -->
       <a-light headlight-light type="spot" position="-0.565 0.676 2" rotation="5 180 0" color="#ddd497"
         intensity="10000" distance="30" decay="2.92" angle="20" penumbra="0.11"></a-light>
       <a-light headlight-light type="spot" position="0.565 0.676 2" rotation="5 180 0" color="#ddd497" intensity="10000"
         distance="30" decay="2.92" angle="20" penumbra="0.11"></a-light>
 
-
-
-
-
     </a-entity>
 
 
 
-    <!-- herbe morte : Grass1 / Grass2 (scale = taille en mètres) -->
+    <!-- Herbes -->
     <a-assets>
       <a-asset-item id="grass1" src="models/Grass1.glb"></a-asset-item>
       <a-asset-item id="grass2" src="models/Grass2.glb"></a-asset-item>
@@ -179,11 +184,12 @@
     </a-assets>
 
     <a-entity id="dead-vegetation">
+
       <!-- sol -->
       <a-entity mixin="grass-a" position="-3.293 0.02 -3.824" rotation="-7.187 -162.755 9.003" scale="0.184 0.209 0.254"></a-entity>
       <a-entity mixin="grass-d" position="-2.81 0.02 -4.229" rotation="14.48 -62.054 -15.814" scale="0.351 0.382 0.379"></a-entity>
       <a-entity mixin="grass-d" position="-1.225 0.02 -11.622" rotation="6.473 119.033 -4.939" scale="0.336 0.371 0.335"></a-entity>
-      <a-entity mixin="grass-c" position="-0.481 0.02 -11.764" rotation="-15.689 -113.669 14.486" scale="0.282 0.264 0.311"></a-entity>
+      <a-entity mixin="grass-c" position="-0.481 0.02 -11.678" rotation="-15.689 -113.669 14.486" scale="0.282 0.264 0.311"></a-entity>
       <a-entity mixin="grass-d" position="2.342 0.02 1.336" rotation="15.947 -11.698 1.67" scale="0.486 0.413 0.352"></a-entity>
       <a-entity mixin="grass-b" position="2.192 0.02 0.7" rotation="16.396 -159.281 11.109" scale="0.386 0.377 0.418"></a-entity>
       <a-entity mixin="grass-d" position="2.929 0.02 -4.585" rotation="-16.694 -137.197 3.262" scale="0.479 0.421 0.525"></a-entity>
@@ -198,7 +204,7 @@
       <a-entity mixin="grass-c" position="5.686 0.02 -3.528" rotation="3.238 97.89 11.411" scale="0.423 0.406 0.367"></a-entity>
       <a-entity mixin="grass-b" position="0.887 0.02 0.922" rotation="16.144 -56.595 -17.097" scale="0.39 0.425 0.489"></a-entity>
       <a-entity mixin="grass-a" position="-0.011 0.02 0.273" rotation="-8.176 -74.191 7.549" scale="0.353 0.405 0.416"></a-entity>
-      <a-entity mixin="grass-b" position="6.997 0.02 -10.476" rotation="-0.595 157.374 1.522" scale="0.17 0.185 0.214"></a-entity>
+      <a-entity mixin="grass-b" position="6.841 0.02 -10.476" rotation="-0.595 157.374 1.522" scale="0.17 0.185 0.214"></a-entity>
       <a-entity mixin="grass-a" position="6.52 0.02 -10.475" rotation="7.466 -38.544 -7.498" scale="0.33 0.278 0.308"></a-entity>
       <a-entity mixin="grass-a" position="-2.179 0.02 -10.877" rotation="-2.527 -79.488 -11.61" scale="0.38 0.331 0.304"></a-entity>
       <a-entity mixin="grass-a" position="-2.901 0.02 -10.961" rotation="15.135 -28.411 -0.559" scale="0.259 0.24 0.272"></a-entity>
@@ -231,8 +237,8 @@
       <a-entity mixin="grass-b" position="-2.049 0.02 -6.427" rotation="14.343 -61.219 -5.503" scale="0.367 0.406 0.411"></a-entity>
       <a-entity mixin="grass-d" position="-6.362 0.02 -11.524" rotation="-5.016 -6.648 -6.173" scale="0.321 0.338 0.367"></a-entity>
       <a-entity mixin="grass-a" position="-6.167 0.02 -11.167" rotation="15.583 -72.907 -16.817" scale="0.486 0.469 0.441"></a-entity>
-      <a-entity mixin="grass-d" position="-6.161 0.02 -11.779" rotation="-12.191 -159.144 13.298" scale="0.207 0.202 0.243"></a-entity>
-      <a-entity mixin="grass-a" position="-5.876 0.02 -11.582" rotation="15.622 -48.273 -0.842" scale="0.267 0.253 0.287"></a-entity>
+      <a-entity mixin="grass-d" position="-6.161 0.02 -11.735" rotation="-12.191 -159.144 13.298" scale="0.207 0.202 0.243"></a-entity>
+      <a-entity mixin="grass-a" position="-5.876 0.02 -11.565" rotation="15.622 -48.273 -0.842" scale="0.267 0.253 0.287"></a-entity>
       <a-entity mixin="grass-d" position="6.824 0.02 -3.838" rotation="-2.598 -54.088 -1.379" scale="0.347 0.3 0.303"></a-entity>
       <a-entity mixin="grass-a" position="-5.79 0.02 -0.403" rotation="-9.197 -69.307 -16.553" scale="0.15 0.141 0.139"></a-entity>
       <a-entity mixin="grass-a" position="-3.15 0.02 -2.624" rotation="-3.76 62.969 14.339" scale="0.224 0.231 0.268"></a-entity>
@@ -242,7 +248,7 @@
       <a-entity mixin="grass-c" position="2.517 0.02 -6.988" rotation="7.908 11.588 16.196" scale="0.197 0.186 0.186"></a-entity>
       <a-entity mixin="grass-c" position="1.173 0.02 -1.509" rotation="-10.392 128.488 -1.979" scale="0.197 0.22 0.204"></a-entity>
       <a-entity mixin="grass-a" position="1.296 0.02 -2.045" rotation="15.19 52.225 2.335" scale="0.226 0.249 0.287"></a-entity>
-      <a-entity mixin="grass-b" position="6.906 0.02 -5.358" rotation="4.838 -162.137 13.322" scale="0.191 0.212 0.191"></a-entity>
+      <a-entity mixin="grass-b" position="6.8 0.02 -5.358" rotation="4.838 -162.137 13.322" scale="0.191 0.212 0.191"></a-entity>
       <a-entity mixin="grass-b" position="-2.022 0.02 -10.03" rotation="3.039 -19.801 3.755" scale="0.119 0.096 0.083"></a-entity>
       <a-entity mixin="grass-d" position="3.281 0.02 -11.072" rotation="7.789 -73.587 -2.467" scale="0.269 0.221 0.245"></a-entity>
       <a-entity mixin="grass-c" position="-0.974 0.02 -3.567" rotation="15.365 -45.752 14.15" scale="0.179 0.187 0.21"></a-entity>
@@ -255,77 +261,81 @@
       <a-entity mixin="grass-a" position="-1.598 0.02 -1.572" rotation="10.657 100.099 -11.351" scale="0.183 0.173 0.156"></a-entity>
       <a-entity mixin="grass-d" position="4.958 0.02 -7.503" rotation="8.003 82.009 -2.986" scale="0.322 0.273 0.329"></a-entity>
       <a-entity mixin="grass-a" position="-2.764 0.02 -7.005" rotation="14.284 120.375 2.616" scale="0.25 0.263 0.304"></a-entity>
+     
+     
       <!-- pied des murs -->
-      <a-entity mixin="grass-a" position="-6.572 0.02 -4.594" rotation="10.588 160.431 -10.256" scale="0.461 0.469 0.497"></a-entity>
-      <a-entity mixin="grass-b" position="6.526 0.02 -11.739" rotation="14.929 -142.391 13.493" scale="0.491 0.425 0.379"></a-entity>
+      <a-entity mixin="grass-a" position="-6.553 0.02 -4.594" rotation="10.588 160.431 -10.256" scale="0.461 0.469 0.497"></a-entity>
+      <a-entity mixin="grass-b" position="6.526 0.02 -11.317" rotation="14.929 -142.391 13.493" scale="0.491 0.425 0.379"></a-entity>
       <a-entity mixin="grass-d" position="-6.272 0.02 -7.772" rotation="16.001 -30.838 15.588" scale="0.248 0.273 0.242"></a-entity>
       <a-entity mixin="grass-b" position="6.498 0.02 -4.128" rotation="5.102 -94.047 8.401" scale="0.4 0.349 0.371"></a-entity>
-      <a-entity mixin="grass-a" position="6.876 0.02 -4.721" rotation="16.58 98.397 -4.273" scale="0.568 0.645 0.679"></a-entity>
-      <a-entity mixin="grass-d" position="6.916 0.02 -6.175" rotation="5.787 -25.847 -14.313" scale="0.465 0.441 0.428"></a-entity>
+      <a-entity mixin="grass-a" position="6.442 0.02 -4.721" rotation="16.58 98.397 -4.273" scale="0.568 0.645 0.679"></a-entity>
+      <a-entity mixin="grass-d" position="6.779 0.02 -6.175" rotation="5.787 -25.847 -14.313" scale="0.465 0.441 0.428"></a-entity>
       <a-entity mixin="grass-a" position="-6.3 0.02 -2.041" rotation="-15.199 -19.58 -3.414" scale="0.29 0.312 0.304"></a-entity>
-      <a-entity mixin="grass-a" position="6.904 0.02 -11.496" rotation="12.604 120.49 12.736" scale="0.558 0.465 0.53"></a-entity>
-      <a-entity mixin="grass-c" position="6.892 0.02 -7.78" rotation="9.129 69.923 3.53" scale="0.31 0.316 0.361"></a-entity>
+      <a-entity mixin="grass-a" position="6.46 0.02 -11.319" rotation="12.604 120.49 12.736" scale="0.558 0.465 0.53"></a-entity>
+      <a-entity mixin="grass-c" position="6.865 0.02 -7.78" rotation="9.129 69.923 3.53" scale="0.31 0.316 0.361"></a-entity>
       <a-entity mixin="grass-b" position="6.377 0.02 -5.855" rotation="12.766 -128.294 8.466" scale="0.234 0.219 0.188"></a-entity>
-      <a-entity mixin="grass-b" position="-4.466 0.02 -11.668" rotation="13.411 76.844 2.016" scale="0.506 0.462 0.476"></a-entity>
-      <a-entity mixin="grass-d" position="6.868 0.02 -3.762" rotation="0.782 -139.407 -12.776" scale="0.643 0.563 0.658"></a-entity>
+      <a-entity mixin="grass-b" position="-4.466 0.02 -11.389" rotation="13.411 76.844 2.016" scale="0.506 0.462 0.476"></a-entity>
+      <a-entity mixin="grass-d" position="6.794 0.02 -3.762" rotation="0.782 -139.407 -12.776" scale="0.643 0.563 0.658"></a-entity>
       <a-entity mixin="grass-c" position="-6.175 0.02 -5.08" rotation="-10.786 120.552 -9.046" scale="0.295 0.271 0.308"></a-entity>
       <a-entity mixin="grass-a" position="-0.642 0.02 -11.394" rotation="-11.783 4.976 -12.218" scale="0.336 0.313 0.292"></a-entity>
       <a-entity mixin="grass-a" position="-6.738 0.02 -4.402" rotation="-10.934 -73.27 -5.732" scale="0.347 0.352 0.303"></a-entity>
-      <a-entity mixin="grass-d" position="6.809 0.02 0.315" rotation="3.282 143.472 10.008" scale="0.456 0.488 0.494"></a-entity>
-      <a-entity mixin="grass-c" position="6.947 0.02 -3.39" rotation="-16.7 81.504 -0.807" scale="0.349 0.385 0.453"></a-entity>
-      <a-entity mixin="grass-a" position="6.889 0.02 -10.348" rotation="7.575 -94.965 14.149" scale="0.232 0.256 0.23"></a-entity>
-      <a-entity mixin="grass-b" position="6.948 0.02 -5.657" rotation="-11.692 140.864 -0.543" scale="0.493 0.515 0.596"></a-entity>
+      <a-entity mixin="grass-d" position="6.766 0.02 0.315" rotation="3.282 143.472 10.008" scale="0.456 0.488 0.494"></a-entity>
+      <a-entity mixin="grass-c" position="6.901 0.02 -3.39" rotation="-16.7 81.504 -0.807" scale="0.349 0.385 0.453"></a-entity>
+      <a-entity mixin="grass-a" position="6.869 0.02 -10.348" rotation="7.575 -94.965 14.149" scale="0.232 0.256 0.23"></a-entity>
+      <a-entity mixin="grass-b" position="6.541 0.02 -5.657" rotation="-11.692 140.864 -0.543" scale="0.493 0.515 0.596"></a-entity>
       <a-entity mixin="grass-a" position="6.534 0.02 -5.692" rotation="7.584 178.499 -1.469" scale="0.378 0.333 0.376"></a-entity>
       <a-entity mixin="grass-c" position="-6.685 0.02 -8.903" rotation="1.219 -23.701 7.68" scale="0.301 0.328 0.364"></a-entity>
       <a-entity mixin="grass-c" position="-6.533 0.02 -5.605" rotation="-2.377 129.511 -10.71" scale="0.294 0.276 0.255"></a-entity>
       <a-entity mixin="grass-c" position="-6.231 0.02 -9.238" rotation="-12.045 99.841 1.63" scale="0.514 0.528 0.639"></a-entity>
-      <a-entity mixin="grass-a" position="-1.918 0.02 -11.748" rotation="-13.014 173.142 15.089" scale="0.432 0.506 0.456"></a-entity>
-      <a-entity mixin="grass-b" position="6.836 0.02 -0.945" rotation="12.47 61.451 -4.901" scale="0.265 0.28 0.263"></a-entity>
-      <a-entity mixin="grass-d" position="5.683 0.02 -11.684" rotation="-9.152 -133.946 -6.218" scale="0.506 0.481 0.597"></a-entity>
+      <a-entity mixin="grass-a" position="-1.918 0.02 -11.566" rotation="-13.014 173.142 15.089" scale="0.432 0.506 0.456"></a-entity>
+      <a-entity mixin="grass-b" position="6.736 0.02 -0.945" rotation="12.47 61.451 -4.901" scale="0.265 0.28 0.263"></a-entity>
+      <a-entity mixin="grass-d" position="5.683 0.02 -11.628" rotation="-9.152 -133.946 -6.218" scale="0.506 0.481 0.597"></a-entity>
       <a-entity mixin="grass-b" position="-6.682 0.02 -10.522" rotation="-12.388 -153.139 11.338" scale="0.356 0.352 0.393"></a-entity>
-      <a-entity mixin="grass-b" position="3.114 0.02 -11.556" rotation="15.647 104.372 13.289" scale="0.418 0.389 0.441"></a-entity>
-      <a-entity mixin="grass-c" position="2.585 0.02 -11.67" rotation="16.906 73.742 -15.829" scale="0.291 0.335 0.306"></a-entity>
-      <a-entity mixin="grass-c" position="-4.962 0.02 -11.662" rotation="-13.712 50.063 8.469" scale="0.629 0.608 0.666"></a-entity>
+      <a-entity mixin="grass-b" position="3.114 0.02 -11.455" rotation="15.647 104.372 13.289" scale="0.418 0.389 0.441"></a-entity>
+      <a-entity mixin="grass-c" position="2.585 0.02 -11.652" rotation="16.906 73.742 -15.829" scale="0.291 0.335 0.306"></a-entity>
+      <a-entity mixin="grass-c" position="-4.962 0.02 -11.569" rotation="-13.712 50.063 8.469" scale="0.629 0.608 0.666"></a-entity>
       <a-entity mixin="grass-c" position="-6.265 0.02 -10.575" rotation="-16.998 -26.925 8.353" scale="0.545 0.533 0.459"></a-entity>
-      <a-entity mixin="grass-b" position="-6.884 0.02 -4.557" rotation="3.417 113.056 0.654" scale="0.384 0.355 0.428"></a-entity>
+      <a-entity mixin="grass-b" position="-6.698 0.02 -4.557" rotation="3.417 113.056 0.654" scale="0.384 0.355 0.428"></a-entity>
       <a-entity mixin="grass-c" position="-6.523 0.02 -9.538" rotation="13.115 137.204 -17.166" scale="0.284 0.289 0.331"></a-entity>
       <a-entity mixin="grass-b" position="6.327 0.02 -9.949" rotation="13.051 147.9 15.048" scale="0.336 0.315 0.287"></a-entity>
-      <a-entity mixin="grass-b" position="-6.811 0.02 -4.433" rotation="1.357 -38.769 9.605" scale="0.323 0.339 0.293"></a-entity>
-      <a-entity mixin="grass-a" position="3.499 0.02 -11.715" rotation="-14.451 81.744 -12.616" scale="0.572 0.547 0.476"></a-entity>
-      <a-entity mixin="grass-b" position="6.943 0.02 -9.611" rotation="1.25 -4.349 -8.32" scale="0.319 0.367 0.434"></a-entity>
-      <a-entity mixin="grass-a" position="-6.938 0.02 -4.763" rotation="-0.039 -30.392 5.004" scale="0.526 0.482 0.598"></a-entity>
+      <a-entity mixin="grass-b" position="-6.68 0.02 -4.433" rotation="1.357 -38.769 9.605" scale="0.323 0.339 0.293"></a-entity>
+      <a-entity mixin="grass-a" position="3.499 0.02 -11.229" rotation="-14.451 81.744 -12.616" scale="0.572 0.547 0.476"></a-entity>
+      <a-entity mixin="grass-b" position="6.701 0.02 -9.611" rotation="1.25 -4.349 -8.32" scale="0.319 0.367 0.434"></a-entity>
+      <a-entity mixin="grass-a" position="-6.485 0.02 -4.763" rotation="-0.039 -30.392 5.004" scale="0.526 0.482 0.598"></a-entity>
       <a-entity mixin="grass-b" position="-6.481 0.02 -11.436" rotation="4.063 159.176 -15.574" scale="0.369 0.334 0.291"></a-entity>
       <a-entity mixin="grass-b" position="-6.54 0.02 -7.705" rotation="4.876 -144.777 5.721" scale="0.486 0.506 0.511"></a-entity>
       <a-entity mixin="grass-c" position="6.637 0.02 -8.536" rotation="-8.571 174.871 13.555" scale="0.386 0.427 0.407"></a-entity>
-      <a-entity mixin="grass-d" position="-6.948 0.02 -7.719" rotation="11.967 -8.685 -11.063" scale="0.351 0.36 0.393"></a-entity>
+      <a-entity mixin="grass-d" position="-6.901 0.02 -7.719" rotation="11.967 -8.685 -11.063" scale="0.351 0.36 0.393"></a-entity>
       <a-entity mixin="grass-c" position="-6.233 0.02 -9.526" rotation="7.686 -112.251 -0.884" scale="0.428 0.402 0.404"></a-entity>
-      <a-entity mixin="grass-b" position="3.327 0.02 -11.606" rotation="7.853 -121.866 0.52" scale="0.278 0.28 0.299"></a-entity>
+      <a-entity mixin="grass-b" position="3.327 0.02 -11.529" rotation="7.853 -121.866 0.52" scale="0.278 0.28 0.299"></a-entity>
       <a-entity mixin="grass-c" position="-6.753 0.02 -2.361" rotation="10.285 147.032 11.734" scale="0.418 0.378 0.38"></a-entity>
-      <a-entity mixin="grass-d" position="5.141 0.02 -11.728" rotation="-13.344 25.986 17.169" scale="0.441 0.431 0.398"></a-entity>
-      <a-entity mixin="grass-b" position="6.871 0.02 -10.052" rotation="-11.19 172.036 -0.103" scale="0.393 0.39 0.443"></a-entity>
+      <a-entity mixin="grass-d" position="5.141 0.02 -11.647" rotation="-13.344 25.986 17.169" scale="0.441 0.431 0.398"></a-entity>
+      <a-entity mixin="grass-b" position="6.686 0.02 -10.052" rotation="-11.19 172.036 -0.103" scale="0.393 0.39 0.443"></a-entity>
       <a-entity mixin="grass-a" position="-6.2 0.02 -0.097" rotation="-3.398 26.304 -4.647" scale="0.294 0.275 0.28"></a-entity>
-      <a-entity mixin="grass-b" position="3.074 0.02 -11.454" rotation="13.951 -126.985 7.564" scale="0.489 0.394 0.471"></a-entity>
-      <a-entity mixin="grass-b" position="-6.842 0.02 -8.151" rotation="-2.207 -126.652 -5.25" scale="0.49 0.419 0.386"></a-entity>
+      <a-entity mixin="grass-b" position="3.074 0.02 -11.291" rotation="13.951 -126.985 7.564" scale="0.489 0.394 0.471"></a-entity>
+      <a-entity mixin="grass-b" position="-6.625 0.02 -8.151" rotation="-2.207 -126.652 -5.25" scale="0.49 0.419 0.386"></a-entity>
       <a-entity mixin="grass-d" position="6.215 0.02 -2.399" rotation="-7.863 -2.587 1.242" scale="0.279 0.233 0.218"></a-entity>
-      <a-entity mixin="grass-a" position="-6.811 0.02 -2.971" rotation="5.73 -164.507 -16.145" scale="0.458 0.386 0.392"></a-entity>
-      <a-entity mixin="grass-d" position="-6.949 0.02 -5.71" rotation="11.81 130.17 -15.812" scale="0.291 0.254 0.305"></a-entity>
-      <a-entity mixin="grass-b" position="6.949 0.02 1.065" rotation="-15.462 -108.432 0.758" scale="0.524 0.567 0.537"></a-entity>
+      <a-entity mixin="grass-a" position="-6.528 0.02 -2.971" rotation="5.73 -164.507 -16.145" scale="0.458 0.386 0.392"></a-entity>
+      <a-entity mixin="grass-d" position="-6.899 0.02 -5.71" rotation="11.81 130.17 -15.812" scale="0.291 0.254 0.305"></a-entity>
+      <a-entity mixin="grass-b" position="6.494 0.02 1.065" rotation="-15.462 -108.432 0.758" scale="0.524 0.567 0.537"></a-entity>
       <a-entity mixin="grass-c" position="-6.561 0.02 1.725" rotation="-15.941 -138.986 0.288" scale="0.453 0.401 0.402"></a-entity>
       <a-entity mixin="grass-a" position="6.631 0.02 -2.194" rotation="-13.581 110.514 6.741" scale="0.225 0.239 0.221"></a-entity>
       <a-entity mixin="grass-c" position="-6.706 0.02 -8.323" rotation="13.558 36.302 -15.961" scale="0.569 0.545 0.491"></a-entity>
       <a-entity mixin="grass-a" position="-6.645 0.02 -5.254" rotation="14.147 102.817 5.908" scale="0.533 0.576 0.561"></a-entity>
       <a-entity mixin="grass-b" position="6.706 0.02 -3.507" rotation="-2.705 46.56 -9.024" scale="0.213 0.233 0.231"></a-entity>
-      <a-entity mixin="grass-b" position="-6.946 0.02 -8.242" rotation="8.899 -106.427 8.68" scale="0.454 0.415 0.384"></a-entity>
-      <a-entity mixin="grass-a" position="4.353 0.02 -11.608" rotation="16.394 -145.874 -13.845" scale="0.33 0.282 0.346"></a-entity>
-      <a-entity mixin="grass-d" position="-4.596 0.02 -11.625" rotation="16.985 154.662 -13.826" scale="0.8 0.643 0.673"></a-entity>
-      <a-entity mixin="grass-a" position="5.513 0.02 -11.731" rotation="1.279 2.898 9.651" scale="0.471 0.455 0.562"></a-entity>
-      <a-entity mixin="grass-c" position="-0.629 0.02 -11.726" rotation="5.133 -169.869 3.219" scale="0.866 0.696 0.693"></a-entity>
+      <a-entity mixin="grass-b" position="-6.679 0.02 -8.242" rotation="8.899 -106.427 8.68" scale="0.454 0.415 0.384"></a-entity>
+      <a-entity mixin="grass-a" position="4.353 0.02 -11.495" rotation="16.394 -145.874 -13.845" scale="0.33 0.282 0.346"></a-entity>
+      <a-entity mixin="grass-d" position="-4.596 0.02 -11.382" rotation="16.985 154.662 -13.826" scale="0.8 0.643 0.673"></a-entity>
+      <a-entity mixin="grass-a" position="5.513 0.02 -11.51" rotation="1.279 2.898 9.651" scale="0.471 0.455 0.562"></a-entity>
+      <a-entity mixin="grass-c" position="-0.629 0.02 -11.559" rotation="5.133 -169.869 3.219" scale="0.866 0.696 0.693"></a-entity>
       <a-entity mixin="grass-a" position="6.562 0.02 -3.802" rotation="-15.039 -91.338 -2.795" scale="0.231 0.249 0.232"></a-entity>
+      
+      
       <!-- autour des épaves et des poteaux -->
       <a-entity mixin="grass-d" position="-2.376 0.02 1.829" rotation="3.333 -31.701 -1.366" scale="0.196 0.228 0.268"></a-entity>
-      <a-entity mixin="grass-d" position="-2.386 0.02 1.81" rotation="4.219 80.661 10.147" scale="0.565 0.491 0.458"></a-entity>
+      <a-entity mixin="grass-d" position="-2.386 0.02 1.755" rotation="4.219 80.661 10.147" scale="0.565 0.491 0.458"></a-entity>
       <a-entity mixin="grass-b" position="-1.885 0.02 -1.737" rotation="3.003 47.275 -1.165" scale="0.401 0.382 0.326"></a-entity>
-      <a-entity mixin="grass-b" position="-4.496 0.02 1.885" rotation="2.807 8.272 -16.666" scale="0.298 0.336 0.309"></a-entity>
+      <a-entity mixin="grass-b" position="-4.496 0.02 1.816" rotation="2.807 8.272 -16.666" scale="0.298 0.336 0.309"></a-entity>
       <a-entity mixin="grass-a" position="5.289 0.02 -7.028" rotation="-5.464 150.968 -7.764" scale="0.459 0.485 0.53"></a-entity>
       <a-entity mixin="grass-d" position="2.124 0.02 -6.362" rotation="12.028 13.047 -9.146" scale="0.325 0.306 0.293"></a-entity>
       <a-entity mixin="grass-b" position="2.148 0.02 -6.003" rotation="5.705 4.473 -4.537" scale="0.255 0.247 0.239"></a-entity>
@@ -341,17 +351,21 @@
       <a-entity mixin="grass-d" position="-6.244 0.02 -0.99" rotation="13.255 178.745 9.235" scale="0.407 0.332 0.348"></a-entity>
       <a-entity mixin="grass-c" position="-6.062 0.02 -5.826" rotation="-9.864 -28.62 14.692" scale="0.529 0.503 0.561"></a-entity>
       <a-entity mixin="grass-b" position="-5.912 0.02 -6.558" rotation="-12.275 -82.62 -6.687" scale="0.293 0.324 0.285"></a-entity>
-      <a-entity mixin="grass-a" position="-6.982 0.02 -6.867" rotation="10.388 -117.927 -13.163" scale="0.414 0.346 0.389"></a-entity>
+      <a-entity mixin="grass-a" position="-6.617 0.02 -6.867" rotation="10.388 -117.927 -13.163" scale="0.414 0.346 0.389"></a-entity>
       <a-entity mixin="grass-c" position="6.773 0.02 -2.033" rotation="-3.168 -167.002 13.29" scale="0.254 0.224 0.228"></a-entity>
-      <a-entity mixin="grass-b" position="6.882 0.02 -0.51" rotation="11.131 98.044 -1.402" scale="0.339 0.281 0.338"></a-entity>
-      <a-entity mixin="grass-c" position="6.9 0.02 -1.964" rotation="-14.613 -144.297 -15.482" scale="0.472 0.495 0.528"></a-entity>
+      <a-entity mixin="grass-b" position="6.751 0.02 -0.51" rotation="11.131 98.044 -1.402" scale="0.339 0.281 0.338"></a-entity>
+      <a-entity mixin="grass-c" position="6.842 0.02 -1.964" rotation="-14.613 -144.297 -15.482" scale="0.472 0.495 0.528"></a-entity>
       <a-entity mixin="grass-c" position="6.244 0.02 -6.06" rotation="-8.708 128.245 11.844" scale="0.488 0.404 0.451"></a-entity>
-      <a-entity mixin="grass-a" position="6.805 0.02 -5.738" rotation="11.205 -132.79 1.097" scale="0.385 0.32 0.295"></a-entity>
+      <a-entity mixin="grass-a" position="6.704 0.02 -5.738" rotation="11.205 -132.79 1.097" scale="0.385 0.32 0.295"></a-entity>
       <a-entity mixin="grass-b" position="5.826 0.02 -10.667" rotation="10.616 99.484 12.75" scale="0.438 0.352 0.418"></a-entity>
     </a-entity>
 
-    <!-- mutation : plantes qui poussent sur la zone du mur éclairée par les phares : voir src/components/mutation-growth.js -->
-    <a-entity mutation-growth="car: #headlight-car; count: 220; size: 0.3 1.3; coneFactor: 1.25"></a-entity>
+    
+
+    <a-entity sound="src: #son-ambiance; autoplay: true; loop: true; positional: false; volume: 0.35" sound-start="5"></a-entity>
+
+    <a-entity sound="src: #son-plantes; on: mutation-start; stopOn: mutation-end; positional: false; volume: 1"
+      mutation-growth="car: #headlight-car; count: 220; size: 0.3 1.3; coneFactor: 1.25"></a-entity>
 
   </a-scene>
 </body>
