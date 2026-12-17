@@ -15,7 +15,7 @@
     <button id="enter">ENTRER DANS LE LIEU</button>
   </div>
 
-  <a-scene background="color: #1D8676" fog="type: exponential; density: 0.17; color: #1D8676">
+  <a-scene background="color: #1D8676" fog="type: exponential; density: 0.20; color: #1D8676">
 
 
     <!-- sol -->
@@ -24,6 +24,9 @@
     <!-- plafond -->
     <a-plane position="0 3.2 -5" rotation="90 0 0" width="14.4" height="14" color="#1D8676"></a-plane>
 
+
+    <!-- lumière d'ambiance très faible (palette) : évite le noir complet, les phares et néons restent les vraies sources -->
+    <a-light type="ambient" color="#1D8676" intensity="0.8"></a-light>
 
     <!-- mur -->
     <a-box class="lit-surface" position="-7.2 1.6 -5" width="0.35" height="3.2" depth="14" color="#0A2D27"></a-box>
